@@ -1,0 +1,46 @@
+using System;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Player : MonoBehaviour
+{
+    [SerializeField]
+    private Rigidbody2D rb;
+
+    [SerializeField]
+    private InputAction moveAction;
+
+    [SerializeField]
+    private Vector2 moveValue;
+
+    [SerializeField]
+    private int moveSpeed;
+
+    public static Player instance;
+
+    private void Awake()
+    {
+            instance = this;  //คลาสที่มี obj ตัวเดียว
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        DontDestroyOnLoad(gameObject);
+        rb = GetComponent<Rigidbody2D>();
+        moveAction = InputSystem.actions.FindAction("Move");
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Move();
+    }
+
+    public void Move()
+    {
+        moveValue = moveAction.ReadValue<Vector2>();
+        rb.linearVelocity = moveValue * moveSpeed;
+    }
+}
