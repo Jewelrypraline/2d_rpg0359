@@ -24,6 +24,17 @@ public class Player : MonoBehaviour
             instance = this;  //คลาสที่มี obj ตัวเดียว
     }
 
+    private void ClampPosition()
+    {
+        Vector3 downLeft = MapManeger.instance.TheMap.localBounds.min;
+        Vector3 topRight = MapManeger.instance.TheMap.localBounds.max;
+
+        float ClampX = Mathf.Clamp(transform.position.x, downLeft.x, topRight.x);
+        float ClampY = Mathf.Clamp(transform.position.y, downLeft.y, topRight.y);
+
+        transform.position = new Vector3(ClampX, ClampY, 0f);
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -42,5 +53,6 @@ public class Player : MonoBehaviour
     {
         moveValue = moveAction.ReadValue<Vector2>();
         rb.linearVelocity = moveValue * moveSpeed;
+        ClampPosition();
     }
 }
