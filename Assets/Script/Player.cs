@@ -20,15 +20,21 @@ public class Player : MonoBehaviour
     [SerializeField]
     private Animator anim;
 
+    [SerializeField]
+    private bool canMove;
+    public bool CanMove { get { return canMove; } set { canMove = value; } }
+
     public static Player instance;
 
     private void Awake()
     {
             instance = this;  //คลาสที่มี obj ตัวเดียว
+        canMove = true;
     }
 
     private void ClampPosition()
     {
+
         Vector3 downLeft = MapManeger.instance.TheMap.localBounds.min;
         Vector3 topRight = MapManeger.instance.TheMap.localBounds.max;
 
@@ -56,6 +62,9 @@ public class Player : MonoBehaviour
 
     public void Move()
     {
+        if (!canMove)
+            return;
+
         moveValue = moveAction.ReadValue<Vector2>();
         rb.linearVelocity = moveValue * moveSpeed;
 

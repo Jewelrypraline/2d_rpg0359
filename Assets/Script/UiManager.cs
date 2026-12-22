@@ -37,7 +37,7 @@ public class UiManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -48,7 +48,7 @@ public class UiManager : MonoBehaviour
             if (mainPanel.activeInHierarchy)
                 ToggleMainPanel(false);
             else
-                        {
+            {
                 ToggleMainPanel(true);
             }
         }
@@ -78,7 +78,15 @@ public class UiManager : MonoBehaviour
     public void ToggleMainPanel(bool flag)
     {
         if (flag)
+        {
             UpdateHeroStatsPanel();
+            MapManeger.instance.Player.CanMove = false;
+        }
+
+        else
+            MapManeger.instance.Player.CanMove = true;
+
         mainPanel.SetActive(flag);
+
     }
 }
